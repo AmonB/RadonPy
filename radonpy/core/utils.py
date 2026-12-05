@@ -760,6 +760,8 @@ def MolToJSON_dict(mol, useRDKitExtensions=False):
             atom_data['ff_epsilon'] = a.GetDoubleProp('ff_epsilon')
         if a.HasProp('ff_sigma'):
             atom_data['ff_sigma'] = a.GetDoubleProp('ff_sigma')
+        if a.HasProp('dummy_mass'):
+            atom_data['dummy_mass'] = a.GetDoubleProp('dummy_mass')
 
         # charge
         if a.HasProp('AtomicCharge'):
@@ -961,6 +963,8 @@ def JSONToMol_dict(json_dict):
             a.SetDoubleProp('ff_epsilon', float(atom_data['ff_epsilon']))
         if 'ff_sigma' in atom_data:
             a.SetDoubleProp('ff_sigma', float(atom_data['ff_sigma']))
+        if 'dummy_mass' in atom_data:
+            a.SetDoubleProp('dummy_mass', float(atom_data['dummy_mass']))
 
         # charge
         if 'AtomicCharge' in atom_data:

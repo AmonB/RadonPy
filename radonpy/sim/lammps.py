@@ -3082,7 +3082,8 @@ def MolToLAMMPSdataBlock(mol, confId=0, velocity=True, temp=300, drude=False, cl
                   atom.GetProp('ff_type') == 'LTIP'):
                 p_mass.append(1.0e-100)
             else:
-                p_mass.append(atom.GetMass())
+                mass = atom.GetDoubleProp('dummy_mass') if atom.HasProp('dummy_mass') else atom.GetMass()
+                p_mass.append(mass)
             if mol.GetProp('pair_style') == 'lj':
                 p_coeff.append([atom.GetDoubleProp('ff_epsilon'), atom.GetDoubleProp('ff_sigma')])
             else:
